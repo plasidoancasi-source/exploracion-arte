@@ -1,11 +1,267 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+const obras = [
+  { numero: "01", nombre: "La fuerza del color", autor: "Arte contemporáneo", tipo: "ABSTRACCIÓN", imagen: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=1000&q=85" },
+  { numero: "02", nombre: "Formas en movimiento", autor: "Expresión moderna", tipo: "ARTE MODERNO", imagen: "https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=1000&q=85" },
+  { numero: "03", nombre: "Universos imaginarios", autor: "Arte visual", tipo: "SURREALISMO", imagen: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1000&q=85" }
+];
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const artistas = [
+  { nombre: "Leonardo da Vinci", fecha: "1452 — 1519", imagen: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=700&q=85" },
+  { nombre: "Vincent van Gogh", fecha: "1853 — 1890", imagen: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=700&q=85" },
+  { nombre: "Pablo Picasso", fecha: "1881 — 1973", imagen: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=700&q=85" }
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explora el universo del arte, sus artistas, movimientos y obras." />
+  <title>Exploración de Arte — Más allá de lo visible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio">EA<span>®</span></a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#explorar">Explorar</a>
+      <a href="#artistas">Artistas</a>
+      <a href="#galeria">Galería</a>
+    </nav>
+    <a class="top-link" href="#explorar">DESCUBRIR ↗</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-top">
+        <span>PLATAFORMA DE CULTURA VISUAL</span>
+        <span>EDICIÓN N.º 001 / 2026</span>
+      </div>
+      <div class="hero-title">
+        <p>EL ARTE ESTÁ EN TODAS PARTES.</p>
+        <h1>EXPLORA<span>.</span><br />IMAGINA<span>.</span><br /><em>CREA.</em></h1>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=1500&q=90" alt="Composición de arte abstracto" />
+        <div class="visual-stamp">ART<br />IS<br />EVERYWHERE</div>
+        <div class="visual-caption">01 / UNA NUEVA MIRADA AL MUNDO ARTÍSTICO</div>
+      </div>
+      <div class="hero-bottom">
+        <p>Descubre las ideas, las obras y las mentes que transformaron la historia de la humanidad.</p>
+        <a href="#explorar">DESLIZA PARA EXPLORAR ↓</a>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="manifesto-number">01 — MANIFIESTO</div>
+      <div>
+        <h2>El arte no se observa solamente. <span>Se siente, se interpreta y se vive.</span></h2>
+        <p>Una experiencia para descubrir distintas formas de expresión, conocer nuevas perspectivas y explorar el poder creativo de cada época.</p>
+      </div>
+      <div class="manifesto-symbol">✳</div>
+    </section>
+
+    <section class="explore section" id="explorar">
+      <div class="section-top">
+        <span>02 — COLECCIÓN VISUAL</span>
+        <span>UNA SELECCIÓN PARA EXPLORAR</span>
+      </div>
+      <h2>EL ARTE<br /><em>EN MOVIMIENTO.</em></h2>
+      <div class="art-grid">
+        {obras.map((obra, i) => (
+          <article class={`art-card art-card-${i + 1}`}>
+            <div class="art-image">
+              <img src={obra.imagen} alt={obra.nombre} />
+              <span class="art-number">{obra.numero}</span>
+            </div>
+            <p class="art-type">{obra.tipo}</p>
+            <h3>{obra.nombre}</h3>
+            <p class="art-author">{obra.autor}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="statement">
+      <span>UNA IDEA. MIL INTERPRETACIONES.</span>
+      <h2>ROMPE<br />LOS LÍMITES<br /><em>DE LO POSIBLE.</em></h2>
+      <div class="statement-circle">✳</div>
+    </section>
+
+    <section class="artists section" id="artistas">
+      <div class="section-top">
+        <span>03 — GRANDES REFERENTES</span>
+        <span>PERSONAS QUE CAMBIARON LA HISTORIA</span>
+      </div>
+      <div class="artists-heading">
+        <h2>MENTES<br /><em>CREATIVAS.</em></h2>
+        <p>Conoce a algunos de los artistas que dejaron una huella imborrable en el universo visual.</p>
+      </div>
+      <div class="artist-list">
+        {artistas.map((artista, i) => (
+          <article class="artist-row">
+            <span class="artist-index">0{i + 1}</span>
+            <img src={artista.imagen} alt={artista.nombre} />
+            <h3>{artista.nombre}</h3>
+            <span class="artist-date">{artista.fecha}</span>
+            <span class="artist-arrow">↗</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="gallery section" id="galeria">
+      <div class="section-top">
+        <span>04 — INSPIRACIÓN</span>
+        <span>EL MUNDO A TRAVÉS DEL ARTE</span>
+      </div>
+      <h2>OTRAS FORMAS<br />DE <em>VER.</em></h2>
+      <div class="gallery-layout">
+        <img class="gallery-one" src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=85" alt="Pintura artística" />
+        <img class="gallery-two" src="https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=900&q=85" alt="Obra de arte moderno" />
+        <div class="gallery-note">LA CREATIVIDAD<br />NO TIENE<br /><span>FRONTERAS.</span></div>
+        <img class="gallery-three" src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=900&q=85" alt="Composición artística" />
+      </div>
+    </section>
+
+    <section class="final-section">
+      <span>05 — SIGUE EXPLORANDO</span>
+      <h2>EL PRÓXIMO<br />DESCUBRIMIENTO<br /><em>ES TUYO.</em></h2>
+      <a href="#inicio">VOLVER AL INICIO ↑</a>
+      <div class="final-mark">EA®</div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#inicio">EA<span>®</span></a>
+    <p>EXPLORACIÓN DE ARTE<br />CULTURA · HISTORIA · CREATIVIDAD</p>
+    <span>© 2026 — EXPLORACIÓN DE ARTE</span>
+  </footer>
+</body>
+
+<style>
+:root {
+  --black: #151719;
+  --white: #eeeae2;
+  --orange: #e66b3e;
+  --blue: #405ce5;
+  --gray: #999a98;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--black); color: var(--white); font-family: var(--sans); }
+a { color: inherit; text-decoration: none; }
+.topbar { height: 76px; padding: 0 6%; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ffffff25; }
+.brand { font-size: 28px; font-weight: 900; letter-spacing: -3px; }
+.brand span { color: var(--orange); font-size: 10px; vertical-align: top; margin-left: 4px; }
+nav { display: flex; gap: 35px; }
+nav a, .top-link { font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+nav a:hover { color: var(--orange); }
+.top-link { background: var(--orange); color: var(--black); padding: 12px 17px; }
+.hero { padding: 30px 6% 70px; }
+.hero-top, .hero-bottom, .section-top { display: flex; justify-content: space-between; gap: 20px; font-size: 9px; letter-spacing: 2px; color: var(--gray); }
+.hero-title { position: relative; z-index: 1; padding: 55px 0 20px; }
+.hero-title p { color: var(--orange); font-size: 10px; font-weight: 800; letter-spacing: 3px; }
+.hero h1 { font-size: clamp(70px, 12vw, 160px); line-height: .82; letter-spacing: -10px; margin: 28px 0 0; font-weight: 900; }
+.hero h1 span { color: var(--orange); }
+.hero h1 em { color: var(--blue); font-style: normal; }
+.hero-visual { height: 440px; margin: -30px 5% 0 27%; position: relative; }
+.hero-visual img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.75); }
+.visual-stamp { position: absolute; top: -45px; right: -35px; width: 125px; height: 125px; background: var(--orange); color: var(--black); border-radius: 50%; display: grid; place-content: center; text-align: center; font-size: 15px; font-weight: 900; line-height: 1.15; transform: rotate(12deg); }
+.visual-caption { position: absolute; bottom: 18px; left: 18px; background: var(--black); padding: 12px; font-size: 9px; letter-spacing: 2px; }
+.hero-bottom { margin-top: 25px; align-items: center; }
+.hero-bottom p { max-width: 340px; font-size: 12px; line-height: 1.8; color: var(--gray); }
+.hero-bottom a { color: var(--orange); font-size: 9px; letter-spacing: 2px; }
+.manifesto { padding: 100px 12%; background: var(--orange); color: var(--black); display: grid; grid-template-columns: 1fr 3fr .4fr; gap: 35px; align-items: start; }
+.manifesto-number { font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.manifesto h2 { font-family: var(--serif); font-size: clamp(35px, 5vw, 65px); line-height: 1.16; margin: 0; }
+.manifesto h2 span { color: #fff0e3; }
+.manifesto p { max-width: 550px; font-size: 13px; line-height: 1.9; }
+.manifesto-symbol { font-size: 55px; }
+.section { padding: 100px 7%; }
+.section-top { padding-bottom: 25px; border-bottom: 1px solid #ffffff35; }
+.explore h2, .artists-heading h2, .gallery h2 { font-size: clamp(55px, 9vw, 110px); line-height: .92; letter-spacing: -5px; margin: 45px 0 55px; }
+.explore h2 em, .artists-heading h2 em, .gallery h2 em { color: var(--orange); font-family: var(--serif); font-weight: 500; }
+.art-grid { display: grid; grid-template-columns: 1.1fr .85fr 1.1fr; gap: 25px; align-items: start; }
+.art-card-2 { margin-top: 100px; }
+.art-card-3 { margin-top: 35px; }
+.art-image { height: 310px; position: relative; overflow: hidden; }
+.art-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.art-card:hover img { transform: scale(1.06); }
+.art-number { position: absolute; top: 12px; left: 12px; background: var(--orange); color: var(--black); padding: 9px; font-weight: 900; font-size: 10px; }
+.art-type { color: var(--orange); font-size: 9px; letter-spacing: 2px; margin-top: 22px; }
+.art-card h3 { font-family: var(--serif); font-size: 27px; margin: 8px 0; }
+.art-author { font-size: 11px; color: var(--gray); }
+.statement { background: var(--blue); padding: 90px 12%; position: relative; overflow: hidden; }
+.statement > span, .final-section > span { font-size: 10px; letter-spacing: 3px; }
+.statement h2 { font-size: clamp(65px, 11vw, 140px); line-height: .85; letter-spacing: -7px; margin: 55px 0 0; }
+.statement h2 em { font-family: var(--serif); font-weight: 500; color: var(--orange); }
+.statement-circle { position: absolute; right: 10%; bottom: 30px; font-size: 100px; color: #ffffff50; }
+.artists { background: #202326; }
+.artists-heading { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+.artists-heading h2 { margin-bottom: 45px; }
+.artists-heading p { max-width: 250px; color: var(--gray); font-size: 12px; line-height: 1.8; margin-bottom: 55px; }
+.artist-row { display: grid; grid-template-columns: 50px 100px 1fr 150px 30px; align-items: center; gap: 25px; padding: 18px 0; border-top: 1px solid #ffffff35; }
+.artist-index { color: var(--orange); font-size: 11px; }
+.artist-row img { width: 100px; height: 85px; object-fit: cover; }
+.artist-row h3 { font-family: var(--serif); font-size: 25px; font-weight: 500; }
+.artist-date { font-size: 10px; color: var(--gray); }
+.artist-arrow { color: var(--orange); font-size: 25px; }
+.gallery-layout { display: grid; grid-template-columns: 1.2fr .8fr; grid-template-rows: 230px 230px; gap: 18px; }
+.gallery-layout img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-one { grid-row: span 2; }
+.gallery-two { height: 230px; }
+.gallery-three { grid-column: 2; height: 230px; }
+.gallery-note { display: none; }
+.final-section { padding: 100px 7%; background: var(--orange); color: var(--black); position: relative; overflow: hidden; }
+.final-section h2 { font-size: clamp(55px, 10vw, 125px); line-height: .9; letter-spacing: -6px; margin: 45px 0; }
+.final-section h2 em { font-family: var(--serif); font-weight: 500; color: white; }
+.final-section > a { display: inline-block; padding: 15px 22px; border: 1px solid var(--black); font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.final-mark { position: absolute; right: 7%; bottom: 20px; font-size: 110px; font-weight: 900; opacity: .12; }
+footer { padding: 35px 7%; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+footer p, footer > span { color: var(--gray); font-size: 9px; line-height: 1.8; letter-spacing: 1px; }
+@media(max-width: 750px) {
+ .topbar { height: auto; min-height: 75px; flex-wrap: wrap; padding: 18px 6%; gap: 16px; }
+ nav { order: 3; width: 100%; gap: 20px; flex-wrap: wrap; }
+ nav a { font-size: 10px; }
+ .top-link { font-size: 9px; }
+ .hero { padding: 25px 6% 55px; }
+ .hero-top { font-size: 7px; }
+ .hero-title { padding-top: 65px; }
+ .hero h1 { font-size: clamp(58px, 14vw, 95px); letter-spacing: -5px; }
+ .hero-visual { height: 300px; margin: 15px 0 0 8%; }
+ .visual-stamp { width: 85px; height: 85px; font-size: 11px; right: -10px; }
+ .hero-bottom { align-items: start; flex-direction: column; }
+ .manifesto { padding: 65px 8%; grid-template-columns: 1fr; gap: 22px; }
+ .manifesto-symbol { display: none; }
+ .section { padding: 70px 6%; }
+ .section-top { font-size: 7px; letter-spacing: 1px; }
+ .explore h2, .artists-heading h2, .gallery h2 { letter-spacing: -3px; }
+ .art-grid { grid-template-columns: 1fr; gap: 35px; }
+ .art-card-2, .art-card-3 { margin-top: 0; }
+ .art-image { height: 300px; }
+ .statement { padding: 70px 8%; }
+ .statement h2 { font-size: clamp(55px, 12vw, 85px); letter-spacing: -4px; }
+ .statement-circle { font-size: 55px; right: 7%; bottom: 10px; }
+ .artists-heading { display: block; }
+ .artists-heading p { margin-bottom: 35px; }
+ .artist-row { grid-template-columns: 22px 70px 1fr 22px; gap: 12px; }
+ .artist-row img { width: 70px; height: 70px; }
+ .artist-row h3 { font-size: 17px; }
+ .artist-date { display: none; }
+ .gallery-layout { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 150px; gap: 10px; }
+ .gallery-one { grid-row: auto; grid-column: span 2; }
+ .gallery-two, .gallery-three { height: 150px; }
+ .final-section { padding: 75px 7%; }
+ .final-section h2 { letter-spacing: -3px; }
+ .final-mark { font-size: 60px; }
+ footer { flex-wrap: wrap; }
+}
+</style>
+</html>
